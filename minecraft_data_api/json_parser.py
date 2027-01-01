@@ -10,6 +10,7 @@ class MinecraftJsonParser:
 	__LETTER_AFTER_NUMBER_REGEX = re.compile(r'(([{\[:,]|^) *[+-]?\d+(\.\d*?)?(E[+-]?\d+)?)([bsLdf])')
 	__ARRAY_HEADER_REGEX = re.compile(r'(?<=\[)[IL];')  # "I;" or "L;" after a "["
 	__FOLDED_TAG_REGEX = re.compile(r'<\.\.\.>')        # "<...>"
+	__TRAILING_TAG_REGEX = re.compile(r'(?<=[\}\]"\x27\d])\s*\[[^\[\]]{1,50}\]\s*$')  # trailing mod tag e.g. "[copy]"
 
 	@classmethod
 	def convert_minecraft_json(cls, text: str):
@@ -89,4 +90,4 @@ class MinecraftJsonParser:
 			# i.e. text[i:j] == "abc\tedf\"bar"
 			result.append(text[i: j])
 			i = j
-		return ''.join(result)
+		return cls.__TRAILING_TAG_REGEX.sub('', ''.join(result))

@@ -44,6 +44,12 @@ class MyTestCase(unittest.TestCase):
 			r''' {XpP: 1.0331472E7} ''': {'XpP': 1.0331472E7},
 			# FOLDED tag from mc 1.20.5-pre2
 			r''' {recipeBook: {recipes: ["minecraft:piston", <...>]}} ''': {'recipeBook': {'recipes': ['minecraft:piston']}},
+			# trailing mod copy tag after /data get output, see issue #26
+			r'''Alex has the following entity data: [0.0d, 10, 1.7E9] [copy]''': [0.0, 10, 1.7E9],
+			r'''Alex has the following entity data: {a: 1b, b: "ok"} [copy]''': {'a': 1, 'b': 'ok'},
+			r'''Alex has the following entity data: "hello [copy]" [copy]''': 'hello [copy]',
+			r'''Alex has the following entity data: 123 [copy]''': 123,
+			r'''[[1, 2], [3, 4]]''': [[1, 2], [3, 4]],
 		}
 		for s, expected in cases.items():
 			msg = 'conversion: {} -> {}'.format(s, MinecraftJsonParser.preprocess_minecraft_json(s))
